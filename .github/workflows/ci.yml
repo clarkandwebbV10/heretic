@@ -4,12 +4,14 @@ on:
   push:
     branches: [master]
   pull_request:
-    branches: [master]
+    branches: [master, ccr-18d66c2d-kdr55m]
 
 jobs:
   checks:
     name: Check and build (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
     strategy:
       fail-fast: false
       matrix:
@@ -30,6 +32,10 @@ jobs:
 
       - name: Install dependencies
         run: uv sync --all-extras --dev
+
+      - name: Verify selected Python
+        run: >-
+          uv run python -c 'import os, sys; actual = f"{sys.version_info.major}.{sys.version_info.minor}"; expected = os.environ["UV_PYTHON"]; print(f"Expected Python {expected}; actual Python {actual}"); sys.exit(0 if actual == expected else 1)'
 
       - name: Check formatting
         run: uv run ruff format --check .
