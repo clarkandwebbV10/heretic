@@ -4,7 +4,7 @@ on:
   push:
     branches: [master]
   pull_request:
-    branches: [master]
+    branches: [master, ccr-18d66c2d-kdr55m]
 
 jobs:
   checks:
