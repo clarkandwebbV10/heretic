@@ -1075,6 +1075,7 @@ research = [
 [package.dev-dependencies]
 dev = [
     { name = "ruff" },
+    { name = "tomli" },
     { name = "ty" },
 ]
 
@@ -1111,6 +1112,7 @@ provides-extras = ["research"]
 [package.metadata.requires-dev]
 dev = [
     { name = "ruff", specifier = ">=0.14.5" },
+    { name = "tomli", specifier = "==2.3.0" },
     { name = "ty", specifier = ">=0.0.5" },
 ]
 
