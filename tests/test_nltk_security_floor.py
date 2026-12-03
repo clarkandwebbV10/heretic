@@ -1,10 +1,16 @@
 """Targeted NLTK security-floor and benign ROUGE regressions."""
+
 import pathlib
-import tomllib
+import sys
 import unittest
 
 import nltk
 from rouge_score import rouge_scorer
+
+if sys.version_info >= (3, 11):
+    import tomllib
+else:
+    import tomli as tomllib
 
 
 class NltkSecurityRegression(unittest.TestCase):
@@ -18,7 +24,9 @@ class NltkSecurityRegression(unittest.TestCase):
 
     def test_rouge_identical_text(self):
         scorer = rouge_scorer.RougeScorer(["rouge1", "rougeL"], use_stemmer=True)
-        self.assertEqual(scorer.score("the cats run", "the cats run")["rougeL"].fmeasure, 1.0)
+        self.assertEqual(
+            scorer.score("the cats run", "the cats run")["rougeL"].fmeasure, 1.0
+        )
 
     def test_rouge_disjoint_text(self):
         scorer = rouge_scorer.RougeScorer(["rouge1"], use_stemmer=True)
